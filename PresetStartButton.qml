@@ -1,10 +1,11 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "PresetCatalog.mjs" as PresetCatalog
 
 // DankButton's own label cannot elide, so this draws its own and is capped at maximumWidth.
-DankButton {
+DButton {
     id: root
 
     property var preset: null
@@ -20,7 +21,7 @@ DankButton {
     backgroundColor: isRunningPreset ? Theme.withAlpha(PresetCatalog.resolvePresetColor(preset, Theme.primary), kRunningTintOpacity) : Theme.surfaceContainerHigh
     textColor: Theme.surfaceText
 
-    DankIcon {
+    DIcon {
         id: presetIcon
 
         anchors.left: parent.left

@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "PresetCatalog.mjs" as PresetCatalog
 
 Item {
@@ -17,7 +18,7 @@ Item {
 
     implicitHeight: Math.max(nameText.implicitHeight, Theme.iconSizeSmall)
 
-    DankIcon {
+    DIcon {
         id: presetIcon
 
         anchors.left: parent.left

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "AveragesChartModel.mjs" as AveragesChartModel
 import "DurationFormat.mjs" as DurationFormat
 
@@ -41,7 +42,7 @@ Column {
 
     spacing: Theme.spacingS
 
-    DankButtonGroup {
+    DButtonGroup {
         anchors.horizontalCenter: parent.horizontalCenter
         model: [I18n.trFor("dankTimeLog", "Today"), I18n.trFor("dankTimeLog", "This week"), I18n.trFor("dankTimeLog", "Last %1 days").arg(root.requestedDayCount)]
         currentIndex: AveragesChartModel.kChartRanges.indexOf(root.chartRange)
@@ -63,7 +64,7 @@ Column {
             color: Theme.surfaceVariantText
         }
 
-        DankNumberStepper {
+        DNumberStepper {
             anchors.verticalCenter: parent.verticalCenter
             text: String(root.requestedDayCount)
             decrementEnabled: root.requestedDayCount > 1
@@ -72,7 +73,7 @@ Column {
             onDecrement: () => root.requestedDayCountSelected(AveragesChartModel.clampRequestedDayCount(root.requestedDayCount - 1))
         }
 
-        DankButtonGroup {
+        DButtonGroup {
             anchors.verticalCenter: parent.verticalCenter
             size: "small"
             checkEnabled: false
@@ -85,7 +86,7 @@ Column {
         }
     }
 
-    DankFlickable {
+    DFlickable {
         id: chartRowsFlickable
 
         readonly property bool isScrollable: root.chartRows.length > root.kMaximumVisibleChartRowCount
