@@ -4,6 +4,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "AveragesChartModel.mjs" as AveragesChartModel
 import "DurationFormat.mjs" as DurationFormat
 import "PresetCatalog.mjs" as PresetCatalog
@@ -42,7 +43,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: root.pillIconName
                 size: root.iconSize
@@ -64,7 +65,7 @@ PluginComponent {
         Column {
             spacing: 0
 
-            DankIcon {
+            DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: root.pillIconName
                 size: root.iconSize

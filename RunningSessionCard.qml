@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "DurationFormat.mjs" as DurationFormat
 import "PresetCatalog.mjs" as PresetCatalog
 
@@ -31,7 +32,7 @@ StyledRect {
         color: root.presetColor
     }
 
-    DankIcon {
+    DIcon {
         id: presetIcon
 
         anchors.left: parent.left
@@ -67,7 +68,7 @@ StyledRect {
         color: Theme.surfaceText
     }
 
-    DankButton {
+    DButton {
         id: stopButton
 
         anchors.right: parent.right

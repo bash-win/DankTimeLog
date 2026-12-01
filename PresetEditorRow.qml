@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "PresetCatalog.mjs" as PresetCatalog
 
 Column {
@@ -43,7 +44,7 @@ Column {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankColorSwatch {
+        DColorSwatch {
             anchors.verticalCenter: parent.verticalCenter
             width: Theme.iconSize
             height: Theme.iconSize
@@ -56,14 +57,14 @@ Column {
             }
         }
 
-        DankIconPicker {
+        DIconPicker {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width * root.kIconPickerWidthFraction
             currentIcon: root.preset.iconName
             onIconSelected: (iconName, iconType) => root.presetsEdited(PresetCatalog.setPresetIconName(root.presets, root.preset.presetId, iconName))
         }
 
-        DankTextField {
+        DTextField {
             id: nameField
 
             anchors.verticalCenter: parent.verticalCenter
@@ -73,7 +74,7 @@ Column {
             onEditingFinished: root.commitTypedName()
         }
 
-        DankActionButton {
+        DActionButton {
             id: resetColorButton
 
             anchors.verticalCenter: parent.verticalCenter
@@ -84,7 +85,7 @@ Column {
             onClicked: root.presetsEdited(PresetCatalog.setPresetColorHex(root.presets, root.preset.presetId, ""))
         }
 
-        DankActionButton {
+        DActionButton {
             id: archiveButton
 
             anchors.verticalCenter: parent.verticalCenter

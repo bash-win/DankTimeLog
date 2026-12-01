@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "DurationFormat.mjs" as DurationFormat
 import "PresetCatalog.mjs" as PresetCatalog
 
@@ -33,7 +34,7 @@ Item {
 
     implicitHeight: Math.max(actionButtons.implicitHeight, confirmButtons.implicitHeight)
 
-    DankIcon {
+    DIcon {
         id: presetIcon
 
         anchors.left: parent.left
@@ -64,14 +65,14 @@ Item {
         visible: !root.isConfirmingDelete
         spacing: Theme.spacingXS
 
-        DankActionButton {
+        DActionButton {
             enabled: root.canRestore
             iconName: "unarchive"
             tooltipText: I18n.trFor("dankTimeLog", "Restore")
             onClicked: root.restoreRequested()
         }
 
-        DankActionButton {
+        DActionButton {
             iconName: "delete"
             iconColor: Theme.error
             tooltipText: I18n.trFor("dankTimeLog", "Delete with its history")
@@ -87,14 +88,14 @@ Item {
         visible: root.isConfirmingDelete
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: I18n.trFor("dankTimeLog", "Cancel")
             backgroundColor: Theme.surfaceContainerHigh
             textColor: Theme.surfaceText
             onClicked: root.isConfirmingDelete = false
         }
 
-        DankButton {
+        DButton {
             text: I18n.trFor("dankTimeLog", "Delete")
             iconName: "delete"
             backgroundColor: Theme.withAlpha(Theme.error, root.kDeleteTintOpacity)

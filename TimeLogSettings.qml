@@ -4,6 +4,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "PresetCatalog.mjs" as PresetCatalog
 import "SessionMath.mjs" as SessionMath
 
@@ -72,7 +73,7 @@ PluginSettings {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankTextField {
+            DTextField {
                 id: newPresetNameField
 
                 anchors.verticalCenter: parent.verticalCenter
@@ -81,7 +82,7 @@ PluginSettings {
                 onAccepted: root.addTypedPreset()
             }
 
-            DankButton {
+            DButton {
                 id: addPresetButton
 
                 anchors.verticalCenter: parent.verticalCenter

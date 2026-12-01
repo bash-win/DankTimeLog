@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "PresetCatalog.mjs" as PresetCatalog
 
 Column {
@@ -44,7 +45,7 @@ Column {
 
     spacing: Theme.spacingS
 
-    DankFlickable {
+    DFlickable {
         width: parent.width
         visible: root.activePresets.length > 0
         implicitHeight: Math.min(presetButtonsFlow.implicitHeight, root.maximumPresetButtonsHeight)
@@ -76,7 +77,7 @@ Column {
     Row {
         spacing: root.spacing
 
-        DankButton {
+        DButton {
             id: addPresetButton
 
             visible: !root.isAddingPreset
@@ -86,7 +87,7 @@ Column {
             onClicked: root.startAddingPreset()
         }
 
-        DankTextField {
+        DTextField {
             id: newPresetNameField
 
             visible: root.isAddingPreset
@@ -99,7 +100,7 @@ Column {
             }
         }
 
-        DankButton {
+        DButton {
             visible: root.isAddingPreset
             enabled: root.isTypedNameAvailable
             iconName: "check"
